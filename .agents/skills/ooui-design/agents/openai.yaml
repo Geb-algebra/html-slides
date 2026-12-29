@@ -1,0 +1,4 @@
+interface:
+  display_name: "OOUI Design"
+  short_description: "タスクとオブジェクトを整理し、操作できるHTMLモックでUIを検証する"
+  default_prompt: "Use $ooui-design to establish the user tasks, model the objects, and verify the screen design with an interactive HTML mock."

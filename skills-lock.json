@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "composable-skill-design": {
+      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
+      "computedHash": "b7df2ddc43dab069313869e313cbb2e33e04f6cd1da32976c28a90f43939d570",
+      "skillPath": "composable-skill-design/SKILL.md",
+      "source": "Geb-algebra/geb-agent-skills",
+      "sourceType": "github"
+    },
+    "geb-design-preferences": {
+      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
+      "computedHash": "f84c2f460cbab894f6cbcadb7dcdc11f4e91adc232954f4b580f45752b4296e0",
+      "skillPath": "geb-design-preferences/SKILL.md",
+      "source": "Geb-algebra/geb-agent-skills",
+      "sourceType": "github"
+    },
+    "ooui-design": {
+      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
+      "computedHash": "71ad329387ddccc9ab91048797b3e16d26ba5243e1d564b53b1b6b06af3be8ec",
+      "skillPath": "ooui-design/SKILL.md",
+      "source": "Geb-algebra/geb-agent-skills",
+      "sourceType": "github"
+    },
+    "paragraph-writing-geb-preferences": {
+      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
+      "computedHash": "4ac5a251dd44cd5513b85394ab9b618e313cf10ec302fb65746577a49df9f115",
+      "skillPath": "writing-and-thoughts/paragraph-writing-geb-preferences/SKILL.md",
+      "source": "Geb-algebra/geb-agent-skills",
+      "sourceType": "github"
+    },
+    "writing-structure": {
+      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
+      "computedHash": "7af0146159e06f17adee891d44ce7cfdcb14f54f19a11d9ded83800da66a09a8",
+      "skillPath": "writing-and-thoughts/writing-structure/SKILL.md",
+      "source": "Geb-algebra/geb-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
