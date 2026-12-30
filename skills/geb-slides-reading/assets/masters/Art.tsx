@@ -1,99 +1,114 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>情報を整えるスライド設計</title>
-<style>
-body{--deck-control-ink:oklch(.25 .0541 236.36);--deck-control-muted:#536571;margin:0}
-body{background:#dfe5e9;overflow:hidden}
-main[data-deck]{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale, 1))}
-html:not(:fullscreen) main[data-deck]{top:calc(50% - 28px)}
-nav[data-deck-controls]{position:fixed;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;color:var(--deck-control-muted)}
-#slide-count{position:absolute;right:28px;bottom:16px}
-[data-deck-controls] button{background:none;border:0;width:46px;height:46px;color:var(--deck-control-ink);cursor:pointer;border-radius:8px}
-[data-deck-controls] button:hover:enabled{background:#e1e9ee}
-[data-deck-controls] button:disabled{color:#afbec7;cursor:default}
-[data-deck-controls] button svg{vertical-align:middle;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
-html:fullscreen nav[data-deck-controls]{display:none}
-#print{width:auto;padding-inline:12px}
-main[data-deck] > .slide{position:absolute;inset:0;visibility:hidden}
-main[data-deck] > .slide.active{visibility:visible}
-#fullscreen-status:empty{display:none}
-#fullscreen-status{position:absolute;bottom:100%;width:max-content;max-width:80vw;background:#dfe5e9}
-@media print{
-  @page{size:1280px 720px;margin:0}
-  body{background:none;overflow:visible;print-color-adjust:exact}
-  html main[data-deck]{position:static;width:1280px;height:auto;transform:none}
-  main[data-deck] > .slide{position:relative;inset:auto;width:100%;height:720px;visibility:visible;break-inside:avoid}
-  main[data-deck] > .slide + .slide{break-before:page}
-  [data-deck-controls],#slide-count{display:none}
+export function CoverArt() {
+  return <svg className="cover-art" viewBox="0 0 1280 720" aria-hidden="true">
+   <rect width="1280" height="720" fill="#fff"/>
+   <g fill="var(--geb)" shapeRendering="crispEdges">
+    <path d="M456 712h8v8h-8Z"/>
+    <path d="M464 712h8v8h-8Z"/>
+    <path d="M472 712h8v8h-8Z"/>
+    <path d="M480 712h8v8h-8Z"/>
+    <path d="M496 704h8v8h-8Z"/>
+    <path d="M504 704h8v16h-8Z"/>
+    <path d="M512 672h8v16h-8Z M512 696h8v8h-8Z M512 712h8v8h-8Z"/>
+    <path d="M520 680h8v8h-8Z M520 696h8v8h-8Z M520 712h8v8h-8Z"/>
+    <path d="M528 712h8v8h-8Z"/>
+    <path d="M536 680h8v32h-8Z"/>
+    <path d="M544 648h8v8h-8Z M544 672h8v8h-8Z M544 688h8v16h-8Z M544 712h8v8h-8Z"/>
+    <path d="M552 632h8v8h-8Z M552 648h8v8h-8Z M552 680h8v8h-8Z M552 696h8v24h-8Z"/>
+    <path d="M560 640h8v8h-8Z M560 656h8v16h-8Z M560 688h8v32h-8Z"/>
+    <path d="M568 664h8v32h-8Z M568 704h8v16h-8Z"/>
+    <path d="M576 592h8v8h-8Z M576 648h8v16h-8Z M576 680h8v40h-8Z"/>
+    <path d="M584 648h8v24h-8Z M584 688h8v32h-8Z"/>
+    <path d="M592 656h8v8h-8Z M592 672h8v48h-8Z"/>
+    <path d="M600 560h8v8h-8Z M600 584h8v8h-8Z M600 608h8v16h-8Z M600 632h8v8h-8Z M600 648h8v32h-8Z M600 688h8v32h-8Z"/>
+    <path d="M608 600h8v8h-8Z M608 616h8v8h-8Z M608 632h8v8h-8Z M608 656h8v16h-8Z M608 680h8v40h-8Z"/>
+    <path d="M616 552h8v8h-8Z M616 576h8v8h-8Z M616 600h8v16h-8Z M616 640h8v8h-8Z M616 656h8v64h-8Z"/>
+    <path d="M624 568h8v8h-8Z M624 584h8v8h-8Z M624 600h8v40h-8Z M624 648h8v72h-8Z"/>
+    <path d="M632 552h8v8h-8Z M632 584h8v16h-8Z M632 616h8v16h-8Z M632 648h8v8h-8Z M632 680h8v40h-8Z"/>
+    <path d="M640 576h8v8h-8Z M640 608h8v16h-8Z M640 648h8v8h-8Z M640 664h8v8h-8Z M640 680h8v40h-8Z"/>
+    <path d="M648 504h8v8h-8Z M648 544h8v8h-8Z M648 568h8v16h-8Z M648 592h8v56h-8Z M648 656h8v24h-8Z M648 688h8v32h-8Z"/>
+    <path d="M656 528h8v8h-8Z M656 576h8v24h-8Z M656 624h8v40h-8Z M656 672h8v48h-8Z"/>
+    <path d="M664 496h8v8h-8Z M664 520h8v16h-8Z M664 568h8v8h-8Z M664 584h8v136h-8Z"/>
+    <path d="M672 496h8v8h-8Z M672 528h8v8h-8Z M672 560h8v8h-8Z M672 584h8v8h-8Z M672 600h8v8h-8Z M672 616h8v104h-8Z"/>
+    <path d="M680 456h8v8h-8Z M680 472h8v8h-8Z M680 512h8v8h-8Z M680 528h8v8h-8Z M680 544h8v8h-8Z M680 584h8v8h-8Z M680 600h8v16h-8Z M680 632h8v88h-8Z"/>
+    <path d="M688 376h8v8h-8Z M688 424h8v8h-8Z M688 440h8v16h-8Z M688 464h8v8h-8Z M688 496h8v8h-8Z M688 528h8v24h-8Z M688 560h8v40h-8Z M688 608h8v112h-8Z"/>
+    <path d="M696 480h8v16h-8Z M696 512h8v8h-8Z M696 536h8v40h-8Z M696 584h8v136h-8Z"/>
+    <path d="M704 456h8v16h-8Z M704 480h8v8h-8Z M704 504h8v16h-8Z M704 528h8v16h-8Z M704 552h8v16h-8Z M704 576h8v48h-8Z M704 632h8v88h-8Z"/>
+    <path d="M712 424h8v8h-8Z M712 440h8v8h-8Z M712 456h8v16h-8Z M712 496h8v24h-8Z M712 528h8v8h-8Z M712 544h8v176h-8Z"/>
+    <path d="M720 376h8v8h-8Z M720 392h8v8h-8Z M720 432h8v8h-8Z M720 456h8v8h-8Z M720 472h8v8h-8Z M720 488h8v8h-8Z M720 512h8v8h-8Z M720 536h8v24h-8Z M720 568h8v152h-8Z"/>
+    <path d="M728 392h8v16h-8Z M728 448h8v16h-8Z M728 488h8v232h-8Z"/>
+    <path d="M736 352h8v8h-8Z M736 416h8v8h-8Z M736 448h8v24h-8Z M736 480h8v96h-8Z M736 584h8v136h-8Z"/>
+    <path d="M744 360h8v8h-8Z M744 392h8v8h-8Z M744 408h8v8h-8Z M744 424h8v16h-8Z M744 464h8v16h-8Z M744 496h8v8h-8Z M744 512h8v16h-8Z M744 536h8v184h-8Z"/>
+    <path d="M752 360h8v16h-8Z M752 384h8v8h-8Z M752 400h8v16h-8Z M752 448h8v32h-8Z M752 488h8v8h-8Z M752 512h8v16h-8Z M752 536h8v8h-8Z M752 552h8v168h-8Z"/>
+    <path d="M760 320h8v8h-8Z M760 384h8v8h-8Z M760 424h8v8h-8Z M760 448h8v8h-8Z M760 464h8v24h-8Z M760 496h8v224h-8Z"/>
+    <path d="M768 312h8v8h-8Z M768 352h8v16h-8Z M768 400h8v8h-8Z M768 424h8v8h-8Z M768 440h8v16h-8Z M768 464h8v32h-8Z M768 504h8v216h-8Z"/>
+    <path d="M776 320h8v16h-8Z M776 352h8v16h-8Z M776 376h8v8h-8Z M776 392h8v48h-8Z M776 448h8v272h-8Z"/>
+    <path d="M784 296h8v8h-8Z M784 320h8v8h-8Z M784 376h8v24h-8Z M784 416h8v40h-8Z M784 464h8v24h-8Z M784 496h8v224h-8Z"/>
+    <path d="M792 312h8v8h-8Z M792 376h8v16h-8Z M792 400h8v8h-8Z M792 416h8v8h-8Z M792 432h8v8h-8Z M792 448h8v8h-8Z M792 464h8v256h-8Z"/>
+    <path d="M800 288h8v24h-8Z M800 352h8v16h-8Z M800 376h8v16h-8Z M800 408h8v24h-8Z M800 440h8v32h-8Z M800 480h8v240h-8Z"/>
+    <path d="M808 264h8v8h-8Z M808 296h8v16h-8Z M808 320h8v8h-8Z M808 336h8v16h-8Z M808 360h8v24h-8Z M808 392h8v8h-8Z M808 408h8v24h-8Z M808 440h8v280h-8Z"/>
+    <path d="M816 280h8v16h-8Z M816 312h8v8h-8Z M816 328h8v8h-8Z M816 344h8v16h-8Z M816 368h8v8h-8Z M816 384h8v16h-8Z M816 408h8v8h-8Z M816 424h8v296h-8Z"/>
+    <path d="M824 184h8v8h-8Z M824 216h8v8h-8Z M824 240h8v8h-8Z M824 296h8v16h-8Z M824 328h8v8h-8Z M824 360h8v32h-8Z M824 400h8v320h-8Z"/>
+    <path d="M832 240h8v16h-8Z M832 280h8v8h-8Z M832 296h8v32h-8Z M832 344h8v8h-8Z M832 360h8v360h-8Z"/>
+    <path d="M840 216h8v16h-8Z M840 272h8v8h-8Z M840 288h8v16h-8Z M840 312h8v40h-8Z M840 360h8v360h-8Z"/>
+    <path d="M848 184h8v8h-8Z M848 232h8v16h-8Z M848 272h8v8h-8Z M848 288h8v16h-8Z M848 320h8v8h-8Z M848 344h8v376h-8Z"/>
+    <path d="M856 160h8v8h-8Z M856 184h8v8h-8Z M856 216h8v16h-8Z M856 280h8v56h-8Z M856 344h8v16h-8Z M856 368h8v352h-8Z"/>
+    <path d="M864 152h8v16h-8Z M864 256h8v32h-8Z M864 296h8v8h-8Z M864 312h8v16h-8Z M864 336h8v384h-8Z"/>
+    <path d="M872 208h8v16h-8Z M872 240h8v8h-8Z M872 256h8v16h-8Z M872 280h8v24h-8Z M872 312h8v32h-8Z M872 352h8v368h-8Z"/>
+    <path d="M880 168h8v16h-8Z M880 192h8v8h-8Z M880 216h8v8h-8Z M880 248h8v128h-8Z M880 384h8v336h-8Z"/>
+    <path d="M888 152h8v8h-8Z M888 208h8v8h-8Z M888 240h8v8h-8Z M888 264h8v8h-8Z M888 280h8v40h-8Z M888 328h8v392h-8Z"/>
+    <path d="M896 128h8v16h-8Z M896 176h8v16h-8Z M896 216h8v8h-8Z M896 232h8v8h-8Z M896 248h8v16h-8Z M896 272h8v8h-8Z M896 288h8v432h-8Z"/>
+    <path d="M904 96h8v8h-8Z M904 112h8v8h-8Z M904 136h8v16h-8Z M904 168h8v8h-8Z M904 184h8v16h-8Z M904 216h8v48h-8Z M904 280h8v440h-8Z"/>
+    <path d="M912 168h8v8h-8Z M912 192h8v8h-8Z M912 208h8v16h-8Z M912 232h8v72h-8Z M912 312h8v408h-8Z"/>
+    <path d="M920 104h8v8h-8Z M920 168h8v8h-8Z M920 184h8v8h-8Z M920 200h8v8h-8Z M920 216h8v8h-8Z M920 232h8v488h-8Z"/>
+    <path d="M928 96h8v8h-8Z M928 112h8v24h-8Z M928 152h8v16h-8Z M928 176h8v8h-8Z M928 192h8v8h-8Z M928 208h8v512h-8Z"/>
+    <path d="M936 96h8v8h-8Z M936 136h8v16h-8Z M936 176h8v8h-8Z M936 192h8v16h-8Z M936 216h8v8h-8Z M936 232h8v32h-8Z M936 272h8v448h-8Z"/>
+    <path d="M944 56h8v8h-8Z M944 104h8v16h-8Z M944 128h8v8h-8Z M944 144h8v8h-8Z M944 168h8v552h-8Z"/>
+    <path d="M952 64h8v16h-8Z M952 112h8v8h-8Z M952 128h8v8h-8Z M952 144h8v24h-8Z M952 184h8v64h-8Z M952 256h8v464h-8Z"/>
+    <path d="M960 40h8v8h-8Z M960 64h8v8h-8Z M960 80h8v8h-8Z M960 120h8v8h-8Z M960 136h8v24h-8Z M960 168h8v8h-8Z M960 184h8v536h-8Z"/>
+    <path d="M968 64h8v8h-8Z M968 128h8v32h-8Z M968 168h8v552h-8Z"/>
+    <path d="M976 64h8v16h-8Z M976 88h8v8h-8Z M976 104h8v8h-8Z M976 128h8v8h-8Z M976 152h8v8h-8Z M976 168h8v16h-8Z M976 192h8v528h-8Z"/>
+    <path d="M984 40h8v8h-8Z M984 56h8v8h-8Z M984 96h8v8h-8Z M984 128h8v32h-8Z M984 168h8v552h-8Z"/>
+    <path d="M992 32h8v8h-8Z M992 56h8v16h-8Z M992 88h8v16h-8Z M992 112h8v8h-8Z M992 128h8v24h-8Z M992 160h8v560h-8Z"/>
+    <path d="M1000 56h8v16h-8Z M1000 88h8v24h-8Z M1000 128h8v32h-8Z M1000 168h8v552h-8Z"/>
+    <path d="M1008 48h8v8h-8Z M1008 88h8v32h-8Z M1008 128h8v592h-8Z"/>
+    <path d="M1016 40h8v40h-8Z M1016 88h8v632h-8Z"/>
+    <path d="M1024 24h8v8h-8Z M1024 64h8v16h-8Z M1024 88h8v16h-8Z M1024 112h8v608h-8Z"/>
+    <path d="M1032 16h8v8h-8Z M1032 32h8v32h-8Z M1032 72h8v56h-8Z M1032 136h8v584h-8Z"/>
+    <path d="M1040 24h8v16h-8Z M1040 64h8v656h-8Z"/>
+    <path d="M1048 16h8v8h-8Z M1048 48h8v24h-8Z M1048 80h8v640h-8Z"/>
+    <path d="M1056 16h8v32h-8Z M1056 64h8v656h-8Z"/>
+    <path d="M1064 16h8v8h-8Z M1064 32h8v8h-8Z M1064 48h8v32h-8Z M1064 88h8v632h-8Z"/>
+    <path d="M1072 16h8v8h-8Z M1072 32h8v688h-8Z"/>
+    <path d="M1080 8h8v8h-8Z M1080 24h8v8h-8Z M1080 40h8v8h-8Z M1080 56h8v664h-8Z"/>
+    <path d="M1088 0h8v8h-8Z M1088 16h8v8h-8Z M1088 40h8v24h-8Z M1088 72h8v648h-8Z"/>
+    <path d="M1096 0h8v8h-8Z M1096 16h8v8h-8Z M1096 32h8v16h-8Z M1096 56h8v664h-8Z"/>
+    <path d="M1104 0h8v8h-8Z M1104 16h8v704h-8Z"/>
+    <path d="M1112 0h8v8h-8Z M1112 32h8v688h-8Z"/>
+    <path d="M1120 8h8v712h-8Z"/>
+    <path d="M1128 8h8v8h-8Z M1128 32h8v688h-8Z"/>
+    <path d="M1136 0h8v720h-8Z"/>
+    <path d="M1144 8h8v712h-8Z"/>
+    <path d="M1152 8h8v712h-8Z"/>
+    <path d="M1160 0h8v720h-8Z"/>
+    <path d="M1168 0h8v16h-8Z M1168 24h8v696h-8Z"/>
+    <path d="M1176 0h8v720h-8Z"/>
+    <path d="M1184 0h8v720h-8Z"/>
+    <path d="M1192 0h8v720h-8Z"/>
+    <path d="M1200 8h8v712h-8Z"/>
+    <path d="M1208 0h8v720h-8Z"/>
+    <path d="M1216 0h8v720h-8Z"/>
+    <path d="M1224 0h8v720h-8Z"/>
+    <path d="M1232 0h8v720h-8Z"/>
+    <path d="M1240 0h8v720h-8Z"/>
+    <path d="M1248 0h8v720h-8Z"/>
+    <path d="M1256 0h8v720h-8Z"/>
+    <path d="M1264 0h8v720h-8Z"/>
+    <path d="M1272 0h8v720h-8Z"/>
+   </g>
+  </svg>
 }
-</style>
-<style>
-*{box-sizing:border-box;margin:0}
-:root{
-  --footer-height:56px;
-  --slide-padding-x:32px;
-  --geb:oklch(.25 .0541 236.36);
-  --paper:oklch(.977 .006 236.36);
-  --ink:oklch(.24 .017 236.36);
-  --muted:#536571;
-  --line:#cbd5dc;
-  --accent:oklch(.49 .093 236.36);
-  font-family:Ubuntu,"Noto Sans JP","Hiragino Sans","Yu Gothic","IPA Gothic",sans-serif;
-  color:var(--ink)
-}
-main[data-deck]{background:var(--paper)}
-.slide{padding:24px var(--slide-padding-x) var(--footer-height)}
-.cover{--slide-padding-x:80px;padding:60px 80px var(--footer-height)}
-.cover-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.cover h1,.cover .meta{max-width:584px}
-.cover.active ~ .copyright{color:#fff;opacity:.65}
-.cover.active ~ #slide-count,.cover.active ~ #slide-count b{color:#e0ebf0}
-h1{position:absolute;top:212px;font-size:48px;line-height:1.32;letter-spacing:.025em}
-.meta{position:absolute;top:492px;display:flex;align-items:center;gap:24px;font-size:21px;font-weight:600}
-time{border-left:1px solid #aebdc7;padding-left:24px;font-size:19px;font-weight:400;color:var(--muted);letter-spacing:.04em}
-.art{position:absolute;width:272px;height:285px;right:var(--slide-padding-x);bottom:var(--footer-height)}
-.chapter{--slide-padding-x:80px;padding:60px 80px var(--footer-height)}
-.chapter .art{width:103.97px;height:109px}
-.chapter-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.chapter.active ~ #slide-count,.chapter.active ~ #slide-count b{color:#e0ebf0}
-.chapter-summary{position:absolute;top:360px;left:var(--slide-padding-x);width:61%;height:132px;font-size:18pt;line-height:1.5}
-.content{display:grid;grid-template-rows:52px 80px 1fr;row-gap:16px}
-h2{font-size:18pt;color:var(--accent);border-bottom:1px solid var(--line)}
-.lead{font-size:18pt;line-height:40px;font-weight:700}
-.body{position:relative;font-size:16pt;line-height:1.6;min-height:0}
-/* サンプル本文 */
-.body .art{width:185px;height:194px;top:auto;right:0;bottom:0}
-dl{width:56%;height:100%;display:grid;align-content:center}
-dt{font-weight:bold;color:var(--geb)}
-dd{color:var(--muted);margin-bottom:1em}
-dd:last-child{margin:0}
-.bars{height:100%;display:grid;align-content:center;gap:1em;grid-template-columns:5em 1fr 4em;align-items:center}
-.bars span{background:#e2e9ed}
-.bars i{display:block;height:1em;background:#9cafba}
-.bars i.key{background:var(--geb)}
-#slide-count{font:500 17px Ubuntu,Arial,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-#slide-count b{color:var(--geb)}
-.copyright{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:var(--muted);font-size:12px;opacity:.48;letter-spacing:.02em}
-@media print{
-  main[data-deck] > .slide{background:var(--paper)}
-  main[data-deck] > .copyright{display:none}
-}
-</style>
-</head>
-<body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
- <defs>
-  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-   <path d="M36 0H0V36" fill="none" stroke="#7996a8" stroke-width="1.4"/>
-  </pattern>
-  <linearGradient id="blue" x2="1" y2="1">
-   <stop stop-color="#326581"/><stop offset="1" stop-color="var(--geb)"/>
-  </linearGradient>
-<symbol id="geb-moon" viewBox="132.78 87.85 1216.35 1275.21">
+export function Mark() {
+  return <svg className="geb-moon" viewBox="132.78 87.85 1216.35 1275.21" aria-hidden="true">
    <path fill="#02ac8e" d="M 893.75 127.41
 A 0.38 0.38 0.0 0 1 893.37 127.79
 L 608.57 127.79
@@ -914,230 +929,5 @@ L 876.39 1349.13
 A 0.38 0.38 0.0 0 0 876.77 1348.75
 L 876.77 1296.61
 Z"/>
-  </symbol>
-  <symbol id="cover-art" viewBox="0 0 1280 720">
-   <rect width="1280" height="720" fill="#fff"/>
-   <g fill="var(--geb)" shape-rendering="crispEdges">
-    <path d="M456 712h8v8h-8Z"/>
-    <path d="M464 712h8v8h-8Z"/>
-    <path d="M472 712h8v8h-8Z"/>
-    <path d="M480 712h8v8h-8Z"/>
-    <path d="M496 704h8v8h-8Z"/>
-    <path d="M504 704h8v16h-8Z"/>
-    <path d="M512 672h8v16h-8Z M512 696h8v8h-8Z M512 712h8v8h-8Z"/>
-    <path d="M520 680h8v8h-8Z M520 696h8v8h-8Z M520 712h8v8h-8Z"/>
-    <path d="M528 712h8v8h-8Z"/>
-    <path d="M536 680h8v32h-8Z"/>
-    <path d="M544 648h8v8h-8Z M544 672h8v8h-8Z M544 688h8v16h-8Z M544 712h8v8h-8Z"/>
-    <path d="M552 632h8v8h-8Z M552 648h8v8h-8Z M552 680h8v8h-8Z M552 696h8v24h-8Z"/>
-    <path d="M560 640h8v8h-8Z M560 656h8v16h-8Z M560 688h8v32h-8Z"/>
-    <path d="M568 664h8v32h-8Z M568 704h8v16h-8Z"/>
-    <path d="M576 592h8v8h-8Z M576 648h8v16h-8Z M576 680h8v40h-8Z"/>
-    <path d="M584 648h8v24h-8Z M584 688h8v32h-8Z"/>
-    <path d="M592 656h8v8h-8Z M592 672h8v48h-8Z"/>
-    <path d="M600 560h8v8h-8Z M600 584h8v8h-8Z M600 608h8v16h-8Z M600 632h8v8h-8Z M600 648h8v32h-8Z M600 688h8v32h-8Z"/>
-    <path d="M608 600h8v8h-8Z M608 616h8v8h-8Z M608 632h8v8h-8Z M608 656h8v16h-8Z M608 680h8v40h-8Z"/>
-    <path d="M616 552h8v8h-8Z M616 576h8v8h-8Z M616 600h8v16h-8Z M616 640h8v8h-8Z M616 656h8v64h-8Z"/>
-    <path d="M624 568h8v8h-8Z M624 584h8v8h-8Z M624 600h8v40h-8Z M624 648h8v72h-8Z"/>
-    <path d="M632 552h8v8h-8Z M632 584h8v16h-8Z M632 616h8v16h-8Z M632 648h8v8h-8Z M632 680h8v40h-8Z"/>
-    <path d="M640 576h8v8h-8Z M640 608h8v16h-8Z M640 648h8v8h-8Z M640 664h8v8h-8Z M640 680h8v40h-8Z"/>
-    <path d="M648 504h8v8h-8Z M648 544h8v8h-8Z M648 568h8v16h-8Z M648 592h8v56h-8Z M648 656h8v24h-8Z M648 688h8v32h-8Z"/>
-    <path d="M656 528h8v8h-8Z M656 576h8v24h-8Z M656 624h8v40h-8Z M656 672h8v48h-8Z"/>
-    <path d="M664 496h8v8h-8Z M664 520h8v16h-8Z M664 568h8v8h-8Z M664 584h8v136h-8Z"/>
-    <path d="M672 496h8v8h-8Z M672 528h8v8h-8Z M672 560h8v8h-8Z M672 584h8v8h-8Z M672 600h8v8h-8Z M672 616h8v104h-8Z"/>
-    <path d="M680 456h8v8h-8Z M680 472h8v8h-8Z M680 512h8v8h-8Z M680 528h8v8h-8Z M680 544h8v8h-8Z M680 584h8v8h-8Z M680 600h8v16h-8Z M680 632h8v88h-8Z"/>
-    <path d="M688 376h8v8h-8Z M688 424h8v8h-8Z M688 440h8v16h-8Z M688 464h8v8h-8Z M688 496h8v8h-8Z M688 528h8v24h-8Z M688 560h8v40h-8Z M688 608h8v112h-8Z"/>
-    <path d="M696 480h8v16h-8Z M696 512h8v8h-8Z M696 536h8v40h-8Z M696 584h8v136h-8Z"/>
-    <path d="M704 456h8v16h-8Z M704 480h8v8h-8Z M704 504h8v16h-8Z M704 528h8v16h-8Z M704 552h8v16h-8Z M704 576h8v48h-8Z M704 632h8v88h-8Z"/>
-    <path d="M712 424h8v8h-8Z M712 440h8v8h-8Z M712 456h8v16h-8Z M712 496h8v24h-8Z M712 528h8v8h-8Z M712 544h8v176h-8Z"/>
-    <path d="M720 376h8v8h-8Z M720 392h8v8h-8Z M720 432h8v8h-8Z M720 456h8v8h-8Z M720 472h8v8h-8Z M720 488h8v8h-8Z M720 512h8v8h-8Z M720 536h8v24h-8Z M720 568h8v152h-8Z"/>
-    <path d="M728 392h8v16h-8Z M728 448h8v16h-8Z M728 488h8v232h-8Z"/>
-    <path d="M736 352h8v8h-8Z M736 416h8v8h-8Z M736 448h8v24h-8Z M736 480h8v96h-8Z M736 584h8v136h-8Z"/>
-    <path d="M744 360h8v8h-8Z M744 392h8v8h-8Z M744 408h8v8h-8Z M744 424h8v16h-8Z M744 464h8v16h-8Z M744 496h8v8h-8Z M744 512h8v16h-8Z M744 536h8v184h-8Z"/>
-    <path d="M752 360h8v16h-8Z M752 384h8v8h-8Z M752 400h8v16h-8Z M752 448h8v32h-8Z M752 488h8v8h-8Z M752 512h8v16h-8Z M752 536h8v8h-8Z M752 552h8v168h-8Z"/>
-    <path d="M760 320h8v8h-8Z M760 384h8v8h-8Z M760 424h8v8h-8Z M760 448h8v8h-8Z M760 464h8v24h-8Z M760 496h8v224h-8Z"/>
-    <path d="M768 312h8v8h-8Z M768 352h8v16h-8Z M768 400h8v8h-8Z M768 424h8v8h-8Z M768 440h8v16h-8Z M768 464h8v32h-8Z M768 504h8v216h-8Z"/>
-    <path d="M776 320h8v16h-8Z M776 352h8v16h-8Z M776 376h8v8h-8Z M776 392h8v48h-8Z M776 448h8v272h-8Z"/>
-    <path d="M784 296h8v8h-8Z M784 320h8v8h-8Z M784 376h8v24h-8Z M784 416h8v40h-8Z M784 464h8v24h-8Z M784 496h8v224h-8Z"/>
-    <path d="M792 312h8v8h-8Z M792 376h8v16h-8Z M792 400h8v8h-8Z M792 416h8v8h-8Z M792 432h8v8h-8Z M792 448h8v8h-8Z M792 464h8v256h-8Z"/>
-    <path d="M800 288h8v24h-8Z M800 352h8v16h-8Z M800 376h8v16h-8Z M800 408h8v24h-8Z M800 440h8v32h-8Z M800 480h8v240h-8Z"/>
-    <path d="M808 264h8v8h-8Z M808 296h8v16h-8Z M808 320h8v8h-8Z M808 336h8v16h-8Z M808 360h8v24h-8Z M808 392h8v8h-8Z M808 408h8v24h-8Z M808 440h8v280h-8Z"/>
-    <path d="M816 280h8v16h-8Z M816 312h8v8h-8Z M816 328h8v8h-8Z M816 344h8v16h-8Z M816 368h8v8h-8Z M816 384h8v16h-8Z M816 408h8v8h-8Z M816 424h8v296h-8Z"/>
-    <path d="M824 184h8v8h-8Z M824 216h8v8h-8Z M824 240h8v8h-8Z M824 296h8v16h-8Z M824 328h8v8h-8Z M824 360h8v32h-8Z M824 400h8v320h-8Z"/>
-    <path d="M832 240h8v16h-8Z M832 280h8v8h-8Z M832 296h8v32h-8Z M832 344h8v8h-8Z M832 360h8v360h-8Z"/>
-    <path d="M840 216h8v16h-8Z M840 272h8v8h-8Z M840 288h8v16h-8Z M840 312h8v40h-8Z M840 360h8v360h-8Z"/>
-    <path d="M848 184h8v8h-8Z M848 232h8v16h-8Z M848 272h8v8h-8Z M848 288h8v16h-8Z M848 320h8v8h-8Z M848 344h8v376h-8Z"/>
-    <path d="M856 160h8v8h-8Z M856 184h8v8h-8Z M856 216h8v16h-8Z M856 280h8v56h-8Z M856 344h8v16h-8Z M856 368h8v352h-8Z"/>
-    <path d="M864 152h8v16h-8Z M864 256h8v32h-8Z M864 296h8v8h-8Z M864 312h8v16h-8Z M864 336h8v384h-8Z"/>
-    <path d="M872 208h8v16h-8Z M872 240h8v8h-8Z M872 256h8v16h-8Z M872 280h8v24h-8Z M872 312h8v32h-8Z M872 352h8v368h-8Z"/>
-    <path d="M880 168h8v16h-8Z M880 192h8v8h-8Z M880 216h8v8h-8Z M880 248h8v128h-8Z M880 384h8v336h-8Z"/>
-    <path d="M888 152h8v8h-8Z M888 208h8v8h-8Z M888 240h8v8h-8Z M888 264h8v8h-8Z M888 280h8v40h-8Z M888 328h8v392h-8Z"/>
-    <path d="M896 128h8v16h-8Z M896 176h8v16h-8Z M896 216h8v8h-8Z M896 232h8v8h-8Z M896 248h8v16h-8Z M896 272h8v8h-8Z M896 288h8v432h-8Z"/>
-    <path d="M904 96h8v8h-8Z M904 112h8v8h-8Z M904 136h8v16h-8Z M904 168h8v8h-8Z M904 184h8v16h-8Z M904 216h8v48h-8Z M904 280h8v440h-8Z"/>
-    <path d="M912 168h8v8h-8Z M912 192h8v8h-8Z M912 208h8v16h-8Z M912 232h8v72h-8Z M912 312h8v408h-8Z"/>
-    <path d="M920 104h8v8h-8Z M920 168h8v8h-8Z M920 184h8v8h-8Z M920 200h8v8h-8Z M920 216h8v8h-8Z M920 232h8v488h-8Z"/>
-    <path d="M928 96h8v8h-8Z M928 112h8v24h-8Z M928 152h8v16h-8Z M928 176h8v8h-8Z M928 192h8v8h-8Z M928 208h8v512h-8Z"/>
-    <path d="M936 96h8v8h-8Z M936 136h8v16h-8Z M936 176h8v8h-8Z M936 192h8v16h-8Z M936 216h8v8h-8Z M936 232h8v32h-8Z M936 272h8v448h-8Z"/>
-    <path d="M944 56h8v8h-8Z M944 104h8v16h-8Z M944 128h8v8h-8Z M944 144h8v8h-8Z M944 168h8v552h-8Z"/>
-    <path d="M952 64h8v16h-8Z M952 112h8v8h-8Z M952 128h8v8h-8Z M952 144h8v24h-8Z M952 184h8v64h-8Z M952 256h8v464h-8Z"/>
-    <path d="M960 40h8v8h-8Z M960 64h8v8h-8Z M960 80h8v8h-8Z M960 120h8v8h-8Z M960 136h8v24h-8Z M960 168h8v8h-8Z M960 184h8v536h-8Z"/>
-    <path d="M968 64h8v8h-8Z M968 128h8v32h-8Z M968 168h8v552h-8Z"/>
-    <path d="M976 64h8v16h-8Z M976 88h8v8h-8Z M976 104h8v8h-8Z M976 128h8v8h-8Z M976 152h8v8h-8Z M976 168h8v16h-8Z M976 192h8v528h-8Z"/>
-    <path d="M984 40h8v8h-8Z M984 56h8v8h-8Z M984 96h8v8h-8Z M984 128h8v32h-8Z M984 168h8v552h-8Z"/>
-    <path d="M992 32h8v8h-8Z M992 56h8v16h-8Z M992 88h8v16h-8Z M992 112h8v8h-8Z M992 128h8v24h-8Z M992 160h8v560h-8Z"/>
-    <path d="M1000 56h8v16h-8Z M1000 88h8v24h-8Z M1000 128h8v32h-8Z M1000 168h8v552h-8Z"/>
-    <path d="M1008 48h8v8h-8Z M1008 88h8v32h-8Z M1008 128h8v592h-8Z"/>
-    <path d="M1016 40h8v40h-8Z M1016 88h8v632h-8Z"/>
-    <path d="M1024 24h8v8h-8Z M1024 64h8v16h-8Z M1024 88h8v16h-8Z M1024 112h8v608h-8Z"/>
-    <path d="M1032 16h8v8h-8Z M1032 32h8v32h-8Z M1032 72h8v56h-8Z M1032 136h8v584h-8Z"/>
-    <path d="M1040 24h8v16h-8Z M1040 64h8v656h-8Z"/>
-    <path d="M1048 16h8v8h-8Z M1048 48h8v24h-8Z M1048 80h8v640h-8Z"/>
-    <path d="M1056 16h8v32h-8Z M1056 64h8v656h-8Z"/>
-    <path d="M1064 16h8v8h-8Z M1064 32h8v8h-8Z M1064 48h8v32h-8Z M1064 88h8v632h-8Z"/>
-    <path d="M1072 16h8v8h-8Z M1072 32h8v688h-8Z"/>
-    <path d="M1080 8h8v8h-8Z M1080 24h8v8h-8Z M1080 40h8v8h-8Z M1080 56h8v664h-8Z"/>
-    <path d="M1088 0h8v8h-8Z M1088 16h8v8h-8Z M1088 40h8v24h-8Z M1088 72h8v648h-8Z"/>
-    <path d="M1096 0h8v8h-8Z M1096 16h8v8h-8Z M1096 32h8v16h-8Z M1096 56h8v664h-8Z"/>
-    <path d="M1104 0h8v8h-8Z M1104 16h8v704h-8Z"/>
-    <path d="M1112 0h8v8h-8Z M1112 32h8v688h-8Z"/>
-    <path d="M1120 8h8v712h-8Z"/>
-    <path d="M1128 8h8v8h-8Z M1128 32h8v688h-8Z"/>
-    <path d="M1136 0h8v720h-8Z"/>
-    <path d="M1144 8h8v712h-8Z"/>
-    <path d="M1152 8h8v712h-8Z"/>
-    <path d="M1160 0h8v720h-8Z"/>
-    <path d="M1168 0h8v16h-8Z M1168 24h8v696h-8Z"/>
-    <path d="M1176 0h8v720h-8Z"/>
-    <path d="M1184 0h8v720h-8Z"/>
-    <path d="M1192 0h8v720h-8Z"/>
-    <path d="M1200 8h8v712h-8Z"/>
-    <path d="M1208 0h8v720h-8Z"/>
-    <path d="M1216 0h8v720h-8Z"/>
-    <path d="M1224 0h8v720h-8Z"/>
-    <path d="M1232 0h8v720h-8Z"/>
-    <path d="M1240 0h8v720h-8Z"/>
-    <path d="M1248 0h8v720h-8Z"/>
-    <path d="M1256 0h8v720h-8Z"/>
-    <path d="M1264 0h8v720h-8Z"/>
-    <path d="M1272 0h8v720h-8Z"/>
-   </g>
-  </symbol>
-  <symbol id="chapter-art" viewBox="0 0 1280 720" overflow="hidden">
-   <rect width="1280" height="720" fill="#fff"/>
-   <use href="#cover-art" x="264" width="1280" height="720"/>
-  </symbol>
- </defs>
-</svg>
-<main data-deck>
- <section class="slide cover active">
-  <svg class="cover-art" aria-hidden="true"><use href="#cover-art"/></svg>
-  <h1>情報を整える<br>スライド設計</h1>
-  <div class="meta"><span>gebalgebra</span><time datetime="2026-12-29">2026.12.29</time></div>
-  <svg class="art" data-morph="geb-moon" aria-hidden="true"><use href="#geb-moon"/></svg>
- </section>
-
- <section class="slide chapter">
-  <svg class="chapter-art" aria-hidden="true"><use href="#chapter-art"/></svg>
-  <h1>章のタイトル</h1>
-  <p class="chapter-summary">この章で扱う背景や問い、次の内容につながる要点をここに記述します。</p>
-  <svg class="art" data-morph="geb-moon" aria-hidden="true"><use href="#geb-moon"/></svg>
- </section>
-
- <section class="slide content">
-  <h2>ページの構成</h2>
-  <p class="lead">結論を先に置き、根拠を図で示す</p>
-  <div class="body">
-   <dl>
-    <dt>結論</dt><dd>一番伝えたいことを冒頭に書く。</dd>
-    <dt>根拠</dt><dd>比較する数字を同じ尺度で並べる。</dd>
-    <dt>強調</dt><dd>注目してほしい箇所に色を使う。</dd>
-   </dl>
-   <svg class="art" data-morph="geb-moon" aria-hidden="true"><use href="#geb-moon"/></svg>
-  </div>
- </section>
-
- <section class="slide content">
-  <h2>比較グラフの例（架空のデータ）</h2>
-  <p class="lead">作業時間は初稿から半分に短縮</p>
-  <div class="body">
-   <div class="bars" aria-label="作業時間の比較例">
-    初稿<span><i style="width:100%"></i></span>60 分
-    改訂版<span><i style="width:75%"></i></span>45 分
-    最終版<span><i class="key" style="width:50%"></i></span><strong>30 分</strong>
-   </div>
-  </div>
- </section>
- <output id="slide-count" aria-label="現在のページ / 総ページ数" aria-live="polite"></output>
- <small class="copyright">© gebalgebra</small>
-</main>
-<nav data-deck-controls aria-label="スライド操作">
- <button type="button" id="prev" title="前へ (←)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
- <button type="button" id="next" title="次へ (→)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
- <button type="button" id="full" title="全画面 (F)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
- <button type="button" id="print">PDFに保存</button>
- <span id="fullscreen-status" role="status"></span>
-</nav>
-<script>
-const slides = [...document.querySelectorAll('[data-deck] > .slide')];
-const select = selector => document.querySelector(selector);
-let current = 0;
-function fit(){
-  const fullscreen = Boolean(document.fullscreenElement);
-  const availableHeight = innerHeight - (fullscreen ? 0 : 56);
-  select('[data-deck]').style.setProperty('--scale',Math.min(innerWidth/1280,Math.max(0,availableHeight)/720));
+  </svg>
 }
-fit();
-addEventListener('resize',fit);
-document.addEventListener('fullscreenchange',fit);
-function show(index){
-  current = index;
-  slides.forEach((slide,i)=>{
-    slide.classList.toggle('active',i===index);
-    slide.inert = i!==index;
-    for(const el of slide.querySelectorAll('[data-morph]')){
-      el.style.viewTransitionName = i===index ? 'item-'+CSS.escape(el.dataset.morph) : 'none';
-    }
-  });
-  const pad = n => String(n).padStart(2,'0');
-  select('#slide-count').innerHTML = `<b>${pad(slides.length ? index+1 : 0)}</b> / ${pad(slides.length)}`;
-  select('#prev').disabled = index===0 || !slides.length;
-  select('#next').disabled = index>=slides.length-1;
-}
-show(0);
-let target = 0;
-function move(delta){
-  if(!slides[target+delta]) return;
-  target += delta;
-  const index = target;
-  if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.startViewTransition(()=>show(index));
-  }else show(index);
-}
-async function fullscreen(){
-  try {
-    if(document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch {
-    select('#fullscreen-status').textContent = '全画面表示を切り替えられませんでした。';
-    return;
-  }
-  select('#fullscreen-status').textContent = '';
-}
-select('#full').hidden = !document.fullscreenEnabled;
-select('#full').onclick = fullscreen;
-select('#prev').onclick = ()=>move(-1);
-select('#next').onclick = ()=>move(1);
-select('#print').onclick = ()=>window.print();
-addEventListener('keydown',e=>{
-  if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||e.target.isContentEditable||
-     e.target.closest('input,textarea,select,[data-deck] button,[data-deck] a')) return;
-  if(e.key===' ' && e.target.closest('button')) return;
-  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) move(1);
-  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) move(-1);
-  else if(e.key.toLowerCase()==='f' && document.fullscreenEnabled && !e.repeat) fullscreen();
-  else return;
-  e.preventDefault();
-});
-</script>
-</body>
-</html>

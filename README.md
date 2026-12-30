@@ -1,17 +1,25 @@
-# geb スライドテンプレート
+# HTML Slides
 
-用途ごとに独立したスキルです。各ディレクトリに使い方と単体で動作する HTML を同梱しています。
+MDXとReactでスライドを作成し、ブラウザで直接開ける単一HTMLとして配布できます。
 
-| 用途 | スキル | テンプレート |
+```bash
+bun x skills add Geb-algebra/html-slides
+```
+
+| スキル | 用途 |
+|---|---|
+| [html-slides](skills/html-slides/SKILL.md) | 資料とDesign Skillの作成・修正、プレビュー、配布 |
+| [geb-slides-reading](skills/geb-slides-reading/SKILL.md) | 読む資料と事前共有 |
+| [geb-slides-talking](skills/geb-slides-talking/SKILL.md) | 登壇と口頭発表 |
+
+AIエージェントに「このノートを geb-slides-reading で資料にして」のように依頼します。資料にはページ順、タイトル、リード文を記述するMDXと、図解やUIを実装するTSXが残ります。編集結果はViteのライブプレビューで確認できます。画面下部のボタンで前後移動、全画面表示、PDF保存を操作できます。矢印キーとFキーも使えます。
+
+ワークスペースのルートから `bun <skill>/scripts/preview.ts <資料.mdx>` でプレビューし、`validate.ts` で検証、`build.ts` で同名のHTMLを生成できます。共有環境は初回に自動構築されます。配布前の検証にはPlaywright Chromiumを使用します。
+
+## サンプル
+
+| 作例 | 編集用MDX | 配布用HTML |
 |---|---|---|
-| 読む資料・事前配布 | [geb-slides-reading](skills/geb-slides-reading/SKILL.md) | [reading.html](skills/geb-slides-reading/assets/reading.html) |
-| 口頭発表・登壇 | [geb-slides-talking](skills/geb-slides-talking/SKILL.md) | [talking.html](skills/geb-slides-talking/assets/talking.html) |
-
-HTML を複製してブラウザで開きます。← / → / ↑ / ↓ でページ移動、F で全画面表示を切り替えます。
-
-## サンプル資料
-
-架空のチームが週次定例を見直す提案です。どちらも全6枚で、章扉を含みます。
-
-- Reading は、判断の根拠や4週間の試行条件まで記載した配布資料です。[Reading を開く](examples/reading.html)
-- Talking は、比較図を中心にした口頭発表用の資料です。[Talking を開く](examples/talking.html)
+| 週次定例の見直し・Reading | [MDX](examples/reading.mdx) | [HTML](examples/reading.html) |
+| 週次定例の見直し・Talking | [MDX](examples/talking.mdx) | [HTML](examples/talking.html) |
+| React操作デモとページ間アニメーション | [MDX](examples/interactive.mdx) | [HTML](examples/interactive.html) |
