@@ -1,25 +1,23 @@
 # HTML Slides
 
-MDXとReactでスライドを作成し、ブラウザで直接開ける単一HTMLとして配布できます。
+`html-slides` は、MDXでスライド資料を作り、ブラウザで開ける単一HTMLとして配布するためのAgent Skillです。
+
+## 導入
+
+Bunが使えるワークスペースでスキルを導入します。
 
 ```bash
-bun x skills add Geb-algebra/html-slides
+bun x skills add Geb-algebra/html-slides --skill html-slides
 ```
 
-| スキル | 用途 |
-|---|---|
-| [html-slides](skills/html-slides/SKILL.md) | 資料とDesign Skillの作成・修正、プレビュー、配布 |
-| [geb-slides-reading](skills/geb-slides-reading/SKILL.md) | 読む資料と事前共有 |
-| [geb-slides-talking](skills/geb-slides-talking/SKILL.md) | 登壇と口頭発表 |
+資料の見た目はDesign Skillで選びます。利用したいDesign Skillを別途導入するか、`html-slides` に同梱の雛形から作成してください。
 
-AIエージェントに「このノートを geb-slides-reading で資料にして」のように依頼します。資料にはページ順、タイトル、リード文を記述するMDXと、図解やUIを実装するTSXが残ります。編集結果はViteのライブプレビューで確認できます。画面下部のボタンで前後移動、全画面表示、PDF保存を操作できます。矢印キーとFキーも使えます。
+## 資料の作成
 
-ワークスペースのルートから `bun <skill>/scripts/preview.ts <資料.mdx>` でプレビューし、`validate.ts` で検証、`build.ts` で同名のHTMLを生成できます。共有環境は初回に自動構築されます。配布前の検証にはPlaywright Chromiumを使用します。
+エージェントに「このノートをスライド資料にして」のように依頼します。MDXでは `:::マスター名` で一枚のスライドを指定します。使えるマスター名と、その中に書ける内容はDesign Skillが定義します。
 
-## サンプル
+ワークスペースのルートで、スキルの `scripts/preview.ts` をBunで実行するとライブプレビューが開きます。`scripts/validate.ts` は表示を検証し、`scripts/build.ts` は同じ場所に配布用HTMLを生成します。いずれも引数には対象のMDXを指定します。共有環境は初回実行時に作成されます。
 
-| 作例 | 編集用MDX | 配布用HTML |
-|---|---|---|
-| 週次定例の見直し・Reading | [MDX](examples/reading.mdx) | [HTML](examples/reading.html) |
-| 週次定例の見直し・Talking | [MDX](examples/talking.mdx) | [HTML](examples/talking.html) |
-| React操作デモとページ間アニメーション | [MDX](examples/interactive.mdx) | [HTML](examples/interactive.html) |
+配布用HTMLはブラウザで直接開けます。画面下のボタンでページ移動、全画面表示、PDF保存を操作できます。
+
+[スキル本文](skills/html-slides/SKILL.md) · [コマンドとDesign Skillの仕様](skills/html-slides/references/implementation.md)

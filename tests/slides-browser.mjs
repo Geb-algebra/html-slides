@@ -1,21 +1,29 @@
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
-import {resolve} from 'node:path'
+import {join} from 'node:path'
+import {cpSync,mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
 
-const root=process.cwd()
-const {chromium}=await import(pathToFileURL(resolve(root,'.slides/node_modules/playwright/index.mjs')).href)
-const browser=await chromium.launch({executablePath:process.env.SLIDES_CHROMIUM})
+const workspace=mkdtempSync(join(tmpdir(),'html-slides-browser-'))
+let browser
 try {
+  cpSync(join(import.meta.dir,'fixtures/browser'),workspace,{recursive:true})
+  const build=Bun.spawnSync(['bun',join(import.meta.dir,'../skills/html-slides/scripts/build.ts'),'slides.mdx'],{
+    cwd:workspace,stdout:'inherit',stderr:'inherit'
+  })
+  assert.equal(build.exitCode,0)
+  const {chromium}=await import(pathToFileURL(join(workspace,'.slides/node_modules/playwright/index.mjs')).href)
+  browser=await chromium.launch({executablePath:process.env.SLIDES_CHROMIUM})
   const page=await browser.newPage({viewport:{width:1280,height:720},offline:true})
   page.setDefaultTimeout(5000)
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
-  await page.goto(pathToFileURL(resolve(root,'examples/interactive.html')).href)
+  await page.goto(pathToFileURL(join(workspace,'slides.html')).href)
   await page.locator('[data-ready=true]').waitFor()
-  assert.equal(await page.locator('[data-active]').getAttribute('data-master'),'title')
+  assert.equal(await page.locator('[data-active]').getAttribute('data-master'),'intro')
   assert.equal(await page.locator('[data-active] .slide-number').textContent(),'01 / 05')
   await page.getByRole('button',{name:'次のページ'}).click()
-  await page.locator('[data-active][data-master=chapter]').waitFor()
+  await page.locator('[data-active][data-master=exercise]').waitFor()
   assert.equal(await page.locator('[data-active] .slide-number').textContent(),'02 / 05')
   await page.waitForFunction(()=>document.getAnimations().length===0)
   await page.getByRole('button',{name:'次のページ'}).click()
@@ -65,5 +73,6 @@ try {
   assert.deepEqual(errors,[])
   console.log('Offline interaction, Portal, transitions, preserved state and scaling passed')
 } finally {
-  await browser.close()
+  await browser?.close()
+  rmSync(workspace,{recursive:true,force:true})
 }

@@ -7,24 +7,10 @@
       "source": "Geb-algebra/geb-agent-skills",
       "sourceType": "github"
     },
-    "geb-design-preferences": {
-      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
-      "computedHash": "f84c2f460cbab894f6cbcadb7dcdc11f4e91adc232954f4b580f45752b4296e0",
-      "skillPath": "geb-design-preferences/SKILL.md",
-      "source": "Geb-algebra/geb-agent-skills",
-      "sourceType": "github"
-    },
     "ooui-design": {
       "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
       "computedHash": "71ad329387ddccc9ab91048797b3e16d26ba5243e1d564b53b1b6b06af3be8ec",
       "skillPath": "ooui-design/SKILL.md",
-      "source": "Geb-algebra/geb-agent-skills",
-      "sourceType": "github"
-    },
-    "paragraph-writing-geb-preferences": {
-      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
-      "computedHash": "4ac5a251dd44cd5513b85394ab9b618e313cf10ec302fb65746577a49df9f115",
-      "skillPath": "writing-and-thoughts/paragraph-writing-geb-preferences/SKILL.md",
       "source": "Geb-algebra/geb-agent-skills",
       "sourceType": "github"
     },

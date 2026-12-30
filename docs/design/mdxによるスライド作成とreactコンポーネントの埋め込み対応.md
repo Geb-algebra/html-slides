@@ -4,7 +4,7 @@
 
 スキルの責務と記述には composable-skill-design を適用する。Presentation Skillの本文は作成・修正の目的、成果、不変条件を定義する。参照資料はその本文を補助するReactテンプレート固有の仕様と操作方法に限定する。汎用的なデザインの原則と判断基準はDesign Skillが保持する。
 
-リポジトリは Presentation Skill の html-slides と、独立した Design Skill の geb-slides-reading・geb-slides-talking を配布する。利用者は自分の Design Skill を作成して選択できる。
+リポジトリは Presentation Skill の html-slides を配布する。利用者は別途導入した Design Skill または自作の Design Skill を選択できる。
 
 Templateのテーマはスライド内のReactへフォント、文字サイズ、色を継承する。CSS変数は、適用するDesign Skillや資料が定義できる。動作を再現するUIには領域内で固有テーマを適用できる。Design Skill固有のReactコンポーネントは任意で同梱できる。
 
@@ -56,10 +56,6 @@ bunx skills add Geb-algebra/html-slides
 - Bun
 - ファイルシステムベースのワークスペース
 
-Foam等の知識管理ツールとの併用を想定するが、
-特定の知識管理ツールには依存しない。
-
-
 ### 2.2 Design Skillの作成
 
 ユーザーは、自身が利用したいデザイン体系を
@@ -69,7 +65,7 @@ AIエージェントへの指示によって作成できるものとする。
 
 指示の例：
 
-- 余白を重視したミニマルなTalking用のDesign Skillを作って。
+- 余白を重視した口頭発表用のDesign Skillを作って。
 - この会社のブランドガイドラインに従ったDesign Skillを作って。
 - この既存資料のデザインを再現したDesign Skillを作って。
 
@@ -528,7 +524,7 @@ Presentation Skillはhtml-slidesリポジトリで管理・配布する。
 
 Design Skillはユーザーが作成・管理する。
 
-同梱のDesign Skillは個別に選択できる。個々の資料は選択したDesign Skillだけを使う。
+利用可能なDesign Skillは個別に選択できる。個々の資料は選択したDesign Skillだけを使う。
 
 
 ### 5.2 責務の分離
@@ -1120,121 +1116,13 @@ PowerPointの標準ワイドスライドと同じ寸法を採用する。
 ユーザーによる操作を必要とする。
 
 
-## 11. プレゼンテーションの種類
+## 11. プレゼンテーションの用途
 
-ReadingとTalkingは、このリポジトリが提供するDesign Skillの用途である。
-どちらもhtml-slidesの表示・操作機構を利用する。
-用途やマスターの構成はDesign Skillが決める。
+読んで理解する資料や口頭発表用の資料など、用途に合わせてDesign Skillを選ぶ。
 
-## 12. 同梱Design Skillのレイアウト
+## 12. レイアウト
 
-以下の寸法と文字組みは、同梱のReading・Talkingのマスターに適用する。
-Readingは `title`、`chapter`、`content` を提供する。
-Talkingは `title` と `content` を提供する。
-新しいDesign Skillは用途に合わせてマスターを追加できる。
-
-### 12.1 Title
-
-ReadingおよびTalkingに共通して、
-以下のプレースホルダーを提供する。
-
-- タイトル
-- 著者
-- 日付
-
-配置、文字サイズ、装飾は個々のTemplateに委ねる。
-
-
-### 12.2 Reading / Content
-
-以下のプレースホルダーを上から順に配置する。
-
-- タイトル
-- リード文
-- ボディ
-
-タイトルはスライドの主題を示す。
-
-リード文はスライドで伝える主張、結論、
-または主要なメッセージを示す。
-
-ボディはリード文を説明、補足、例証、
-または根拠づけるための領域とする。
-
-#### 文字サイズ
-
-| プレースホルダー | 文字サイズ |
-|---|---|
-| タイトル | 18pt |
-| リード文 | 18pt |
-| ボディの標準 | 16pt |
-| ボディの最小 | 12pt |
-| ボディの最大 | 18pt |
-
-#### リード文
-
-- 複数文を許容する。
-- 最大2行とする。
-- 常に2行分の固定領域を確保する。
-- 1行の場合もボディの開始位置を変更しない。
-
-
-### 12.3 Talking / Content
-
-以下のプレースホルダーを上から順に配置する。
-
-- リード文
-- ボディ
-
-通常スライドには独立したタイトルを設けない。
-
-リード文は口頭発表において伝える主要なメッセージを示す。
-
-ボディは話し手が伝える内容を視覚的に補強する領域とする。
-
-#### 文字サイズ
-
-| プレースホルダー | 文字サイズ |
-|---|---|
-| リード文 | 36pt |
-| ボディの標準 | 32pt |
-| ボディの最小 | 24pt |
-| ボディの最大 | 36pt |
-
-#### リード文
-
-- 複数文を許容する。
-- 最大1行とする。
-- 常に1行分の固定領域を確保する。
-
-
-### 12.4 固定領域
-
-Contentレイアウトの各プレースホルダーは、
-コンテンツの量にかかわらず固定された領域を占有する。
-
-同一Templateの同一レイアウトにおいて、
-各プレースホルダーの位置と寸法はページ間で変化しない。
-
-あるプレースホルダーに余剰領域が発生しても、
-その領域を他のプレースホルダーに割り当てない。
-
-具体的な位置と寸法は個々のTemplateが定義する。
-
-
-### 12.5 ボディの自由度
-
-ボディ領域内のレイアウトは共通仕様では規定しない。
-
-HTML、CSS、SVG、Reactを利用して、
-任意のコンテンツを配置できる。
-
-ボディの視覚表現は、
-使用するDesign SkillのDesign Guidelinesに従う。
-
-コンテンツはTemplateが定義する
-ボディ領域の範囲内に収める。
-
+マスターの種類、プレースホルダーの配置、文字サイズと行数の上限はDesign Skillが定義する。
 
 ## 13. MDXによるプレゼンテーションの記述
 
@@ -1249,18 +1137,14 @@ HTML、CSS、SVG、Reactを利用して、
 ```mdx
 import Architecture from './bodies/Architecture'
 
-export const design = 'geb-slides-reading'
+export const design = 'slides-custom'
 
 :::title
 # Object-centric AI UX
 
-Geb
+資料作成チーム
 
 2026-12-30
-:::
-
-:::chapter
-# AIインターフェースの再考
 :::
 
 :::content
@@ -1741,7 +1625,7 @@ UXデモ内に存在するスクロール領域は、
 1. ユーザーのデザイン上の要求を把握する。
 2. Template Specificationを読み込む。
 3. Design Skillの作成規則を読み込む。
-4. ReadingまたはTalkingを選択する。
+4. 資料の用途を定める。
 5. Design Skillの識別子を決定する。
 6. Design Skillの雛形を配置する。
 7. デザイン思想を定義する。
