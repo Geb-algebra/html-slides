@@ -27,7 +27,7 @@ description: 配布・事前共有など、説明なしで読める資料をHTML
 
 ## 章扉
 
-通常ページの前に `section.slide.chapter` を追加すると章扉になる。タイトルは表紙と同じ位置と48px。導入文は `.chapter-summary` に入れ、18pt・高さ132px・スライド幅の64%のボックスに収める。章扉にもGebMoonが表示される。
+通常ページの前に `section.slide.chapter` を追加すると章扉になる。タイトルは表紙と同じ位置と48px。導入文は `.chapter-summary` に入れ、タイトルと左端を揃えた18ptのテキストとして、スライド幅の61%・高さ132pxの領域に収める。章扉にもGebMoonが表示される。
 
 ## 表示規則
 
