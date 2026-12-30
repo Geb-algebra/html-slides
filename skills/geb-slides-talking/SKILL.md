@@ -10,7 +10,7 @@ description: 登壇・口頭発表など、話し手の説明を図で補う資�
 ## 編集箇所
 
 - 文書名は `title`、表紙は `.cover` の `h1`、著者は `.meta span`、日付は `time` の表示と `datetime`。マークと図は差し替え可能。
-- 通常ページは `main` 内の `nav` の前に並ぶ。下記は記述例。サンプルの文章と数値は架空。ページ数は自動計算される。
+- 通常ページは `main[data-deck]` 内の `output#slide-count` の前に並べる。下記は記述例。サンプルの文章と数値は架空。ページ数は自動計算される。
 
 ```html
 <section class="slide content">

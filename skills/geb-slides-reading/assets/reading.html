@@ -1,8 +1,36 @@
 <!doctype html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>情報を整えるスライド設計</title>
+<style>
+body{--deck-control-ink:oklch(.25 .0541 236.36);--deck-control-muted:#536571;margin:0}
+body{background:#dfe5e9;overflow:hidden}
+main[data-deck]{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale, 1))}
+html:not(:fullscreen) main[data-deck]{top:calc(50% - 28px)}
+nav[data-deck-controls]{position:fixed;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;color:var(--deck-control-muted)}
+#slide-count{position:absolute;right:28px;bottom:16px}
+[data-deck-controls] button{background:none;border:0;width:46px;height:46px;color:var(--deck-control-ink);cursor:pointer;border-radius:8px}
+[data-deck-controls] button:hover:enabled{background:#e1e9ee}
+[data-deck-controls] button:disabled{color:#afbec7;cursor:default}
+[data-deck-controls] button svg{vertical-align:middle;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
+html:fullscreen nav[data-deck-controls]{display:none}
+#print{width:auto;padding-inline:12px}
+main[data-deck] > .slide{position:absolute;inset:0;visibility:hidden}
+main[data-deck] > .slide.active{visibility:visible}
+#fullscreen-status:empty{display:none}
+#fullscreen-status{position:absolute;bottom:100%;width:max-content;max-width:80vw;background:#dfe5e9}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  body{background:none;overflow:visible;print-color-adjust:exact}
+  html main[data-deck]{position:static;width:1280px;height:auto;transform:none}
+  main[data-deck] > .slide{position:relative;inset:auto;width:100%;height:720px;visibility:visible;break-inside:avoid}
+  main[data-deck] > .slide + .slide{break-before:page}
+  [data-deck-controls],#slide-count{display:none}
+}
+</style>
 <style>
 *{box-sizing:border-box;margin:0}
 :root{
@@ -17,16 +45,13 @@
   font-family:Ubuntu,"Noto Sans JP","Hiragino Sans","Yu Gothic","IPA Gothic",sans-serif;
   color:var(--ink)
 }
-body{background:#dfe5e9;overflow:hidden}
-main{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--paper);transform:translate(-50%,-50%) scale(var(--scale))}
-html:not(:fullscreen) main{top:calc(50% - 28px)}
-.slide{position:absolute;inset:0;padding:24px var(--slide-padding-x) var(--footer-height);visibility:hidden}
+main[data-deck]{background:var(--paper)}
+.slide{padding:24px var(--slide-padding-x) var(--footer-height)}
 .cover{--slide-padding-x:80px;padding:60px 80px var(--footer-height)}
-.slide.active{visibility:visible}
 .cover-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cover h1,.cover .meta{max-width:584px}
 .cover.active ~ .copyright{color:#fff;opacity:.65}
-.cover.active ~ output,.cover.active ~ output b{color:#e0ebf0}
+.cover.active ~ #slide-count,.cover.active ~ #slide-count b{color:#e0ebf0}
 h1{position:absolute;top:212px;font-size:48px;line-height:1.32;letter-spacing:.025em}
 .meta{position:absolute;top:492px;display:flex;align-items:center;gap:24px;font-size:21px;font-weight:600}
 time{border-left:1px solid #aebdc7;padding-left:24px;font-size:19px;font-weight:400;color:var(--muted);letter-spacing:.04em}
@@ -34,7 +59,7 @@ time{border-left:1px solid #aebdc7;padding-left:24px;font-size:19px;font-weight:
 .chapter{--slide-padding-x:80px;padding:60px 80px var(--footer-height)}
 .chapter .art{width:103.97px;height:109px}
 .chapter-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.chapter.active ~ output,.chapter.active ~ output b{color:#e0ebf0}
+.chapter.active ~ #slide-count,.chapter.active ~ #slide-count b{color:#e0ebf0}
 .chapter-summary{position:absolute;top:360px;left:var(--slide-padding-x);width:61%;height:132px;font-size:18pt;line-height:1.5}
 .content{display:grid;grid-template-rows:52px 80px 1fr;row-gap:16px}
 h2{font-size:18pt;color:var(--accent);border-bottom:1px solid var(--line)}
@@ -50,26 +75,15 @@ dd:last-child{margin:0}
 .bars span{background:#e2e9ed}
 .bars i{display:block;height:1em;background:#9cafba}
 .bars i.key{background:var(--geb)}
-nav{position:fixed;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;color:var(--muted)}
-output{position:absolute;right:28px;bottom:16px;font:500 17px Ubuntu,Arial,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-output b{color:var(--geb)}
+#slide-count{font:500 17px Ubuntu,Arial,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#slide-count b{color:var(--geb)}
 .copyright{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:var(--muted);font-size:12px;opacity:.48;letter-spacing:.02em}
-button{background:none;border:0;width:46px;height:46px;color:var(--geb);cursor:pointer;border-radius:8px}
-button:hover:enabled{background:#e1e9ee}
-button:disabled{color:#afbec7;cursor:default}
-button svg{vertical-align:middle;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
-html:fullscreen nav{display:none}
-#print{width:auto;padding-inline:12px}
 @media print{
-  @page{size:1280px 720px;margin:0}
-  body{overflow:visible;print-color-adjust:exact}
-  main{position:static;width:auto;height:auto;transform:none}
-  main > .slide{position:relative;inset:auto;width:100%;height:720px;visibility:visible;break-inside:avoid;background:var(--paper)}
-  main > .slide + .slide{break-before:page}
-  nav,main > output,main > .copyright{display:none}
+  main[data-deck] > .slide{background:var(--paper)}
+  main[data-deck] > .copyright{display:none}
 }
 </style>
+</head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <defs>
@@ -1014,7 +1028,7 @@ Z"/>
   </symbol>
  </defs>
 </svg>
-<main>
+<main data-deck>
  <section class="slide cover active">
   <svg class="cover-art" aria-hidden="true"><use href="#cover-art"/></svg>
   <h1>情報を整える<br>スライド設計</h1>
@@ -1053,23 +1067,24 @@ Z"/>
    </div>
   </div>
  </section>
- <output aria-live="polite"></output>
+ <output id="slide-count" aria-label="現在のページ / 総ページ数" aria-live="polite"></output>
  <small class="copyright">© gebalgebra</small>
 </main>
-<nav aria-label="スライド操作">
- <button id="prev" title="前へ (←)"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
- <button id="next" title="次へ (→)"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
- <button id="full" title="全画面 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+<nav data-deck-controls aria-label="スライド操作">
+ <button type="button" id="prev" title="前へ (←)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+ <button type="button" id="next" title="次へ (→)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+ <button type="button" id="full" title="全画面 (F)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
  <button type="button" id="print">PDFに保存</button>
+ <span id="fullscreen-status" role="status"></span>
 </nav>
 <script>
-const slides = [...document.querySelectorAll('.slide')];
+const slides = [...document.querySelectorAll('[data-deck] > .slide')];
 const select = selector => document.querySelector(selector);
 let current = 0;
 function fit(){
   const fullscreen = Boolean(document.fullscreenElement);
   const availableHeight = innerHeight - (fullscreen ? 0 : 56);
-  select('main').style.setProperty('--scale',Math.min(innerWidth/1280,availableHeight/720));
+  select('[data-deck]').style.setProperty('--scale',Math.min(innerWidth/1280,Math.max(0,availableHeight)/720));
 }
 fit();
 addEventListener('resize',fit);
@@ -1084,9 +1099,9 @@ function show(index){
     }
   });
   const pad = n => String(n).padStart(2,'0');
-  select('output').innerHTML = '<b>'+pad(index+1)+'</b> / '+pad(slides.length);
-  select('#prev').disabled = index===0;
-  select('#next').disabled = index===slides.length-1;
+  select('#slide-count').innerHTML = `<b>${pad(slides.length ? index+1 : 0)}</b> / ${pad(slides.length)}`;
+  select('#prev').disabled = index===0 || !slides.length;
+  select('#next').disabled = index>=slides.length-1;
 }
 show(0);
 let target = 0;
@@ -1099,8 +1114,14 @@ function move(delta){
   }else show(index);
 }
 async function fullscreen(){
-  if(document.fullscreenElement) await document.exitFullscreen();
-  else await document.documentElement.requestFullscreen();
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    select('#fullscreen-status').textContent = '全画面表示を切り替えられませんでした。';
+    return;
+  }
+  select('#fullscreen-status').textContent = '';
 }
 select('#full').hidden = !document.fullscreenEnabled;
 select('#full').onclick = fullscreen;
@@ -1109,11 +1130,11 @@ select('#next').onclick = ()=>move(1);
 select('#print').onclick = ()=>window.print();
 addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||e.target.isContentEditable||
-     e.target.closest('input,textarea,select,.body button')) return;
+     e.target.closest('input,textarea,select,[data-deck] button,[data-deck] a')) return;
   if(e.key===' ' && e.target.closest('button')) return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) move(1);
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) move(-1);
-  else if(e.key.toLowerCase()==='f' && document.fullscreenEnabled && !document.fullscreenElement && !e.repeat) fullscreen();
+  else if(e.key.toLowerCase()==='f' && document.fullscreenEnabled && !e.repeat) fullscreen();
   else return;
   e.preventDefault();
 });

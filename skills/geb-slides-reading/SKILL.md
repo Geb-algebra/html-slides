@@ -10,7 +10,7 @@ description: 配布・事前共有など、説明なしで読める資料をHTML
 ## 編集箇所
 
 - 文書名は `title`、表紙は `.cover` の `h1`、著者は `.meta span`、日付は `time` の表示と `datetime`。マークと図は差し替え可能。
-- 通常ページは `main` 内の `nav` の前に並ぶ。下記は記述例。サンプルの文章と数値は架空。ページ数は自動計算される。
+- 通常ページは `main[data-deck]` 内の `output#slide-count` の前に並べる。下記は記述例。サンプルの文章と数値は架空。ページ数は自動計算される。
 
 ```html
 <section class="slide content">
