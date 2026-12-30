@@ -28,11 +28,7 @@ export function design(root,id){
       masters.properties.some(p=>typeof p.name?.text!=='string'))
       throw Error('design.ts must export a masters object with named entries: '+file)
     const dependencies=Object.fromEntries((prop('dependencies')?.properties ?? []).map(p=>[p.name?.text,p.initializer?.text]))
-    for(const [name,version] of Object.entries(dependencies)){
-      if(!existsSync(join(process.cwd(),'node_modules',name,'package.json')))
-        throw Error('Design Skill dependency missing: '+name+'@'+version+' (add it in .slides)')
-    }
-    return {dir,file,masters:new Set(masters.properties.map(p=>p.name.text))}
+    return {dir,file,dependencies,masters:new Set(masters.properties.map(p=>p.name.text))}
   }
   throw Error('Design Skill が見つかりません: '+id)
 }

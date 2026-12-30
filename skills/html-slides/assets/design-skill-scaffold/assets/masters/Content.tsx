@@ -1,5 +1,5 @@
-import {takeLeading} from '@/runtime/children'
-import type {MasterProps} from '@/runtime/types'
+import {takeLeading} from 'html-slides/runtime/children'
+import type {MasterProps} from 'html-slides/runtime/types'
 
 export default function Content({children}:MasterProps) {
   const title=takeLeading(children,'h1')

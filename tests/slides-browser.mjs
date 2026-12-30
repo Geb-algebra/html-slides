@@ -1,18 +1,22 @@
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
-import {join} from 'node:path'
-import {cpSync,mkdtempSync,rmSync} from 'node:fs'
+import {dirname,join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {spawnSync} from 'node:child_process'
+import {chromium} from 'playwright'
+import {cpSync,existsSync,mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 
+const here=dirname(fileURLToPath(import.meta.url))
 const workspace=mkdtempSync(join(tmpdir(),'html-slides-browser-'))
 let browser
 try {
-  cpSync(join(import.meta.dir,'fixtures/browser'),workspace,{recursive:true})
-  const build=Bun.spawnSync(['bun',join(import.meta.dir,'../skills/html-slides/scripts/build.ts'),'slides.mdx'],{
-    cwd:workspace,stdout:'inherit',stderr:'inherit'
+  cpSync(join(here,'fixtures/browser'),workspace,{recursive:true})
+  const build=spawnSync(process.execPath,[join(here,'../cli/cli.mjs'),'build','slides.mdx'],{
+    cwd:workspace,stdio:'inherit'
   })
-  assert.equal(build.exitCode,0)
-  const {chromium}=await import(pathToFileURL(join(workspace,'.slides/node_modules/playwright/index.mjs')).href)
+  assert.equal(build.status,0)
+  assert.equal(existsSync(join(workspace,'.slides')),false)
   browser=await chromium.launch({executablePath:process.env.SLIDES_CHROMIUM})
   const page=await browser.newPage({viewport:{width:1280,height:720},offline:true})
   page.setDefaultTimeout(5000)

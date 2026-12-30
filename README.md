@@ -4,7 +4,7 @@
 
 ## 導入
 
-Bunが使えるワークスペースでスキルを導入します。
+BunまたはNode.js 20.19以降の20系／22.12以降が使えるワークスペースでスキルを導入します。
 
 ```bash
 bun x skills add Geb-algebra/html-slides --skill html-slides
@@ -16,7 +16,15 @@ bun x skills add Geb-algebra/html-slides --skill html-slides
 
 エージェントに「このノートをスライド資料にして」のように依頼します。MDXでは `:::マスター名` で一枚のスライドを指定します。使えるマスター名と、その中に書ける内容はDesign Skillが定義します。
 
-ワークスペースのルートで、スキルの `scripts/preview.ts` をBunで実行するとライブプレビューが開きます。`scripts/validate.ts` は表示を検証し、`scripts/build.ts` は同じ場所に配布用HTMLを生成します。いずれも引数には対象のMDXを指定します。共有環境は初回実行時に作成されます。
+ワークスペースのルートからCLIを実行します。初回はブラウザ検証用のChromiumを導入します。
+
+```bash
+bunx -p 'github:Geb-algebra/html-slides#v3.0.0' html-slides install-browser
+bunx -p 'github:Geb-algebra/html-slides#v3.0.0' html-slides preview path/to/slides.mdx
+bunx -p 'github:Geb-algebra/html-slides#v3.0.0' html-slides build path/to/slides.mdx
+```
+
+CLIの公開タグを指定してください。Node.jsの環境では同じタグを `npx --package='github:Geb-algebra/html-slides#v3.0.0' -- html-slides` または `pnpm --package='github:Geb-algebra/html-slides#v3.0.0' dlx html-slides` で実行できます。コマンドの後ろに `preview`、`validate`、`build` のいずれかと対象のMDXを指定します。CLIの依存関係はパッケージマネージャーが管理し、資料のワークスペースに `.slides` を作る必要はありません。
 
 配布用HTMLはブラウザで直接開けます。画面下のボタンでページ移動、全画面表示、PDF保存を操作できます。
 

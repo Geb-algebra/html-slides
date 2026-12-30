@@ -1,8 +1,8 @@
 import Title from './masters/Title'
 import Content from './masters/Content'
 import './theme.css'
-import type {Design} from '@/runtime/types'
-import {checkSlots,checkTextSize} from '@/runtime/checks'
+import type {Design} from 'html-slides/runtime/types'
+import {checkSlots,checkTextSize} from 'html-slides/runtime/checks'
 
 export default {
   masters: {title: Title, content: Content},
