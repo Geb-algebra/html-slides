@@ -25,10 +25,18 @@ try {
   await page.goto(pathToFileURL(join(workspace,'slides.html')).href)
   await page.locator('[data-ready=true]').waitFor()
   assert.equal(await page.locator('[data-active]').getAttribute('data-master'),'intro')
+  assert.equal(await page.locator('[data-active]').evaluate(page=>getComputedStyle(page).backgroundColor),'rgb(255, 255, 255)')
   assert.equal(await page.locator('[data-active] .slide-number').textContent(),'01 / 05')
   await page.getByRole('button',{name:'次のページ'}).click()
   await page.locator('[data-active][data-master=exercise]').waitFor()
   assert.equal(await page.locator('[data-active] .slide-number').textContent(),'02 / 05')
+  await page.waitForFunction(()=>document.getAnimations().length===0)
+  await page.getByRole('button',{name:'前のページ'}).click()
+  await page.locator('[data-slide-index="1"]').waitFor()
+  assert.equal(await page.evaluate(()=>document.activeElement.hasAttribute('data-next')),true)
+  await page.waitForFunction(()=>document.getAnimations().length===0)
+  await page.getByRole('button',{name:'次のページ'}).click()
+  await page.locator('[data-slide-index="2"]').waitFor()
   await page.waitForFunction(()=>document.getAnimations().length===0)
   await page.getByRole('button',{name:'次のページ'}).click()
   await page.locator('[data-slide-index="3"]').waitFor()
@@ -56,10 +64,45 @@ try {
   await page.locator('[data-slide-index="3"]').waitFor()
   assert.equal(await input.inputValue(),'試行の条件')
   await page.setViewportSize({width:640,height:480})
-  await page.waitForFunction(()=>document.querySelector('[data-pages]').getBoundingClientRect().width===640)
+  await page.waitForFunction(()=>document.querySelector('[data-pages]').getBoundingClientRect().width<640)
   const stage=await page.locator('[data-pages]').boundingBox()
-  assert.equal(stage.width,640)
-  assert.equal(stage.height,360)
+  const frame=await page.locator('[data-slide-frame]').boundingBox()
+  const controls=await page.locator('[data-deck-controls]').boundingBox()
+  assert.ok(Math.abs(stage.height-stage.width*720/1280)<1)
+  const tongue=await page.locator('[data-slide-frame-tongue]').boundingBox()
+  assert.ok(stage.y+stage.height<controls.y)
+  assert.ok(controls.y>=tongue.y && controls.y+controls.height<=tongue.y+tongue.height)
+  assert.ok(Math.abs(tongue.x+tongue.width/2-(frame.x+frame.width/2))<1)
+  const inner=await page.locator('[data-slide-frame-inner]').boundingBox()
+  const innerTop=await page.locator('[data-slide-frame-inner]').evaluate(element=>{
+    const style=getComputedStyle(element)
+    return parseFloat(style.paddingTop)+parseFloat(style.borderTopWidth)
+  })
+  assert.ok(Math.abs(stage.y-inner.y-innerTop)<1)
+  assert.notEqual(await page.locator('[data-slide-frame]').evaluate(element=>getComputedStyle(element).filter),'none')
+  assert.match(await page.locator('[data-slide-frame-inner]').evaluate(element=>getComputedStyle(element).boxShadow),/inset/)
+  assert.equal(await page.locator('[data-slide-frame] > [data-slide-frame-tongue] > nav').count(),1)
+  for (const selector of ['[data-page][data-active]','[data-slide-frame]','[data-deck-controls]']) {
+    assert.notEqual(await page.locator(selector).evaluate(element=>getComputedStyle(element).position),'absolute')
+  }
+  const theme=await page.locator('[data-slide-frame-inner]').evaluate(element=>{
+    const style=getComputedStyle(element)
+    const probe=document.createElement('span')
+    probe.style.backgroundColor='var(--viewer-color-muted)'
+    probe.style.borderTopColor='var(--viewer-color-border)'
+    element.append(probe)
+    const tokens=getComputedStyle(probe)
+    const result={
+      background:style.backgroundColor,
+      border:style.borderTopColor,
+      mutedToken:tokens.backgroundColor,
+      borderToken:tokens.borderTopColor
+    }
+    probe.remove()
+    return result
+  })
+  assert.equal(theme.background,theme.mutedToken)
+  assert.equal(theme.border,theme.borderToken)
   await page.getByRole('button',{name:'全画面表示'}).click()
   await page.waitForFunction(()=>Boolean(document.fullscreenElement))
   await page.keyboard.press('f')

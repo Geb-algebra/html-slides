@@ -1,0 +1,16 @@
+.deck {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+
+@media print {
+  .deck {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: transparent;
+    print-color-adjust: exact;
+  }
+}

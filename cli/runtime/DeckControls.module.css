@@ -1,0 +1,25 @@
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: center;
+  gap: calc(var(--frame-rim));
+}
+
+.status {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.status:empty {
+  display: none;
+}
+
+:fullscreen .controls {
+  display: none;
+}
+
+@media print {
+  .controls {
+    display: none;
+  }
+}

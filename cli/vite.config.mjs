@@ -38,14 +38,14 @@ export async function config(root,path,preview,cacheDir){
       },
       async load(id){
         if(id===path){
-          const {template,code}=await read()
+          const {template,code,pageCount}=await read()
           this.addWatchFile(template.file)
           if(project.file) this.addWatchFile(project.file)
           for(const [name,version] of Object.entries(template.dependencies)){
             if(!await this.resolve(name,template.file))
               this.error('Design Skill dependency missing: '+name+'@'+version+' (install it in the project)')
           }
-          return code+'\nexport { default as selectedDesign } from '+JSON.stringify(template.file)
+          return code+'\nexport const pageCount = '+pageCount+'\nexport { default as selectedDesign } from '+JSON.stringify(template.file)
         }
       },
       async handleHotUpdate(ctx){

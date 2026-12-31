@@ -14,6 +14,20 @@
       "source": "Geb-algebra/geb-agent-skills",
       "sourceType": "github"
     },
+    "ui-components": {
+      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
+      "computedHash": "6d3bd0b48aa43be599a663b4da1895c86f5563c8f0235edced775cfc6adfbd2a",
+      "skillPath": "web-app/ui-components/SKILL.md",
+      "source": "Geb-algebra/geb-agent-skills",
+      "sourceType": "github"
+    },
+    "web-app-tech-stack": {
+      "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
+      "computedHash": "9fe904dbfbe4e0a3b9e63ba5dadc31cd8e62aaf31a41f6543e5d528fa40a9268",
+      "skillPath": "web-app/web-app-tech-stack/SKILL.md",
+      "source": "Geb-algebra/geb-agent-skills",
+      "sourceType": "github"
+    },
     "writing-structure": {
       "commit": "07a53aff60669f41114bf3f213fd645686f1dc18",
       "computedHash": "7af0146159e06f17adee891d44ce7cfdcb14f54f19a11d9ded83800da66a09a8",

@@ -35,6 +35,7 @@ export function design(root,id){
 
 export async function presentation(path,value,resolveDesign){
   let template
+  let pageCount
   function slides(){
     return (tree,file)=>{
       let designId
@@ -62,13 +63,16 @@ export async function presentation(path,value,resolveDesign){
       if(!designId) file.fail('design が必要です')
       if(!pages.length) file.fail('スライドが必要です')
       try{template=resolveDesign(designId)}catch(e){file.fail(e.message)}
-      tree.children=[...setup,...pages.map(node=>{
+      pageCount=pages.length
+      tree.children=[...setup,...pages.map((node,index)=>{
         if(!template.masters.has(node.name)) file.fail('未定義のスライドマスター: '+node.name,node)
         return {
           type:'mdxJsxFlowElement',
           name:'SlidesMasterHost',
           attributes:[{
             type:'mdxJsxAttribute',name:'master',value:node.name
+          },{
+            type:'mdxJsxAttribute',name:'pageIndex',value:String(index)
           }],
           children:node.children,
           position:node.position
@@ -77,5 +81,5 @@ export async function presentation(path,value,resolveDesign){
     }
   }
   const result=await compile({path,value},{remarkPlugins:[gfm,directive,slides]})
-  return {code:String(result),template}
+  return {code:String(result),template,pageCount}
 }

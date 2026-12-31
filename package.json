@@ -19,18 +19,26 @@
     "cli"
   ],
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/slides-browser.mjs"
+    "test": "vitest run tests/*.test.mjs",
+    "test:browser": "node tests/slides-browser.mjs",
+    "typecheck": "tsc --noEmit -p cli/tsconfig.json",
+    "lint:viewer": "oxlint cli/runtime",
+    "format:viewer": "oxfmt --check cli/runtime/Deck* cli/runtime/main.tsx cli/runtime/modules.d.ts cli/runtime/base.css cli/runtime/viewer.css cli/runtime/ui"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@mdx-js/mdx": "^3.1.1",
     "@tailwindcss/vite": "4",
     "@vitejs/plugin-react": "5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.97.0",
     "playwright": "^1.66.1",
     "react": "19",
     "react-dom": "19",
     "remark-directive": "^4.0.0",
     "remark-gfm": "^4.0.1",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "4",
     "typescript": "5",
     "vite": "7",
@@ -39,6 +47,9 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0"
+    "@types/react-dom": "^19.3.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "vitest": "^5.1.2"
   }
 }

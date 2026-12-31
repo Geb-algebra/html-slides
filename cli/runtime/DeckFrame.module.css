@@ -1,0 +1,133 @@
+.main {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.viewport {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.frame {
+  --frame-fill: var(--viewer-color-background);
+  --frame-line: var(--viewer-color-border);
+  --frame-rim: 4px;
+  --shoulder: 0.5rem;
+  display: grid;
+  filter: drop-shadow(
+    0 8px 8px color-mix(in oklab, var(--viewer-color-foreground) 12%, transparent)
+  );
+}
+
+.outer {
+  display: grid;
+  justify-items: center;
+  padding: calc(var(--frame-rim));
+  border: 1px solid var(--frame-line);
+  border-radius: 18px;
+  background: var(--frame-fill);
+}
+
+.tongue {
+  position: relative;
+  justify-self: center;
+  margin-top: -1px;
+  padding: 0 var(--frame-rim) var(--frame-rim) var(--frame-rim);
+  border: 1px solid var(--frame-line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--frame-fill);
+}
+
+/* The shoulders are decoration. The toolbar itself occupies a grid row. */
+.tongue::before,
+.tongue::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: var(--shoulder);
+  height: var(--shoulder);
+  pointer-events: none;
+}
+
+.tongue::before {
+  right: 100%;
+  background: radial-gradient(
+    circle at bottom left,
+    transparent calc(var(--shoulder) - 1px),
+    var(--frame-line) calc(var(--shoulder) - 1px) var(--shoulder),
+    var(--frame-fill) var(--shoulder)
+  );
+}
+
+.tongue::after {
+  left: 100%;
+  background: radial-gradient(
+    circle at bottom right,
+    transparent calc(var(--shoulder) - 1px),
+    var(--frame-line) calc(var(--shoulder) - 1px) var(--shoulder),
+    var(--frame-fill) var(--shoulder)
+  );
+}
+
+.inner {
+  padding: 16px 0px;
+}
+
+.slot {
+  width: calc(1280px * var(--page-scale));
+  height: calc(720px * var(--page-scale));
+}
+
+.pages {
+  width: 1280px;
+  transform: scale(var(--page-scale));
+  transform-origin: top left;
+  view-transition-name: deck-pages;
+}
+
+:fullscreen .main,
+:fullscreen .outer,
+:fullscreen .inner {
+  padding: 0;
+}
+
+:fullscreen .frame {
+  filter: none;
+}
+
+:fullscreen .tongue {
+  display: none;
+}
+
+:fullscreen .outer,
+:fullscreen .inner {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media print {
+  .main,
+  .viewport,
+  .frame,
+  .outer,
+  .inner,
+  .slot {
+    display: contents;
+  }
+
+  .tongue {
+    display: none;
+  }
+
+  .pages {
+    transform: none;
+  }
+}

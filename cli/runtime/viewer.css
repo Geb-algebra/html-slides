@@ -1,0 +1,25 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(viewer);
+@import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(viewer);
+@source "./";
+
+@theme {
+  --inset-shadow-md: inset 0 2px 4px
+    color-mix(in oklab, var(--viewer-color-foreground) 5%, transparent);
+}
+
+/* Geb palette shared by the viewer and Base Vega controls. */
+@theme static {
+  --color-background: oklch(0.97 0.01 236.36);
+  --color-foreground: oklch(0.25 0.0541 236.36);
+  --color-primary: oklch(0.25 0.0541 236.36);
+  --color-primary-foreground: oklch(0.985 0.01 236.36);
+  --color-secondary: oklch(0.93 0.01 236.36);
+  --color-secondary-foreground: oklch(0.35 0.0541 236.36);
+  --color-muted: oklch(0.945 0.01 236.36);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-border: oklch(0.89 0.01 236.36);
+  --color-input: oklch(0.89 0.01 236.36);
+  --color-ring: oklch(0.6 0.085 236.36);
+  --radius-md: 0.5rem;
+}

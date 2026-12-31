@@ -3,13 +3,13 @@ import {cpSync,existsSync,mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node
 import {tmpdir} from 'node:os'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import test from 'node:test'
+import {onTestFinished,test} from 'vitest'
 import {build} from 'vite'
 import {config} from '../cli/vite.config.mjs'
 
-test('deck-local aliases, project dependencies and Tailwind are bundled into one HTML',async t=>{
+test('deck-local aliases, project dependencies and Tailwind are bundled into one HTML',async()=>{
   const root=mkdtempSync(join(tmpdir(),'html-slides-project-'))
-  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  onTestFinished(()=>rmSync(root,{recursive:true,force:true}))
   const write=(name,content)=>{
     const path=join(root,name)
     mkdirSync(dirname(path),{recursive:true})
